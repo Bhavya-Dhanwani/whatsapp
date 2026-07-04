@@ -1,0 +1,1 @@
+- [commit-granularity](commit-granularity.md) — user wants one git commit per completed step, not batches
