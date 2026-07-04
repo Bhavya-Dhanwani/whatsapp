@@ -1,0 +1,81 @@
+:root {
+  /* WhatsApp Web inspired light theme */
+  --wa-green: #00a884;
+  --wa-green-dark: #008069;
+  --wa-teal: #128c7e;
+  --wa-bg: #f0f2f5;
+  --wa-panel: #ffffff;
+  --wa-panel-header: #f0f2f5;
+  --wa-chat-bg: #efeae2;
+  --wa-bubble-out: #d9fdd3;
+  --wa-bubble-in: #ffffff;
+  --wa-border: #e9edef;
+  --wa-text: #111b21;
+  --wa-text-secondary: #667781;
+  --wa-tick: #667781;
+  --wa-tick-blue: #53bdeb;
+  --wa-hover: #f5f6f6;
+  --wa-active: #f0f2f5;
+  --wa-shadow: 0 1px 3px rgba(11, 20, 26, 0.08);
+  --wa-unread: #25d366;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+  background: var(--wa-bg);
+  color: var(--wa-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+input,
+textarea {
+  font-family: inherit;
+}
+
+a {
+  color: var(--wa-teal);
+  text-decoration: none;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(11, 20, 26, 0.2);
+  border-radius: 3px;
+}
+
+.wa-spinner {
+  width: 24px;
+  height: 24px;
+  border: 3px solid rgba(0, 168, 132, 0.2);
+  border-top-color: var(--wa-green);
+  border-radius: 50%;
+  animation: wa-spin 0.7s linear infinite;
+}
+
+@keyframes wa-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

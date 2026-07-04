@@ -1,0 +1,17 @@
+.avatar {
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: var(--wa-border);
+}
+
+.placeholder {
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--wa-teal);
+  color: #fff;
+  font-weight: 600;
+}
