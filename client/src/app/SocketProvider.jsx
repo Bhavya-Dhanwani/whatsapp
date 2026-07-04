@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useQueryClient } from "@tanstack/react-query";
-import { connectSocket, disconnectSocket, getSocket } from "../lib/socket.js";
+import { connectSocket, disconnectSocket } from "../lib/socket.js";
 import { selectAccessToken } from "../features/auth/state/authSlice.js";
 import { setPresence, setTyping } from "../features/chats/state/chatSlice.js";
 import { useMessageCache } from "../features/messages/hooks/useMessages.js";
@@ -28,10 +28,8 @@ export function SocketProvider({ children }) {
       appendMessage(chatId, message, tempId);
       queryClient.invalidateQueries({ queryKey: ["chats"] });
 
-      // Auto-ack delivery for messages from others (double grey tick).
-      const myId = getSocket()?.auth?.userId;
+      // Auto-ack delivery to the sender (drives the double grey tick).
       socket.emit("message:delivered", { chatId });
-      void myId;
     });
 
     // Tick status change (sent -> delivered -> read).
